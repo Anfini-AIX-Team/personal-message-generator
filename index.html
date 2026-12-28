@@ -62,9 +62,12 @@
   .logo-badge svg { width: 22px; height: 22px; }
   .app-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0 20px 0 0; white-space: nowrap; line-height: 1; }
 
-  .nav-tabs { display: flex; align-items: stretch; gap: 4px; background: var(--bg); padding: 4px; border-radius: 8px; border: 1px solid var(--border); box-sizing: border-box; height: 36px; }
-  .nav-tab { padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border: none; background: none; border-radius: 6px; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; box-sizing: border-box; }
-  .nav-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+  .nav-tabs { align-self: stretch; display: flex; align-items: stretch; gap: 4px; padding-left: 24px; position: relative; }
+  .nav-tabs::before { content: ''; position: absolute; left: 0; top: 50%; height: 28px; margin-top: -14px; width: 1px; background: var(--border); }
+  .nav-tab { position: relative; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: none; background: none; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; }
+  .nav-tab:hover { color: var(--text-primary); }
+  .nav-tab.active { color: color-mix(in srgb, var(--accent) 75%, #000); font-weight: 600; }
+  .nav-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
 
   .spinner { width: 13px; height: 13px; border: 2px solid rgba(28,177,138,.25); border-top-color: var(--accent); border-radius: 50%; display: inline-block; vertical-align: -2px; animation: spin .7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
