@@ -309,6 +309,63 @@
   .bulk-item-name { font-size: 14px; font-weight: 700; color: var(--text-primary); flex: 1; }
   .bulk-checkbox { width: 16px; height: 18px; cursor: pointer; accent-color: var(--accent); }
   .bulk-action-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 0 4px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+  /* スマホ（720px 以下）: 候補者の一覧の下に本文を並べ、ページ全体を縦に動かす */
+  @media (max-width: 720px) {
+    body { height: auto; min-height: 100dvh; overflow: visible; }
+    header { flex-wrap: wrap; height: auto; padding: 10px 16px 0; gap: 8px 12px; }
+    .app-title { margin-right: 0; }
+    .logo { flex: none; }
+    header > div:last-child { gap: 8px !important; }
+    #authStatusText { font-size: 0; gap: 0 !important; }
+    .header-prompt-btn { width: 32px; height: 32px !important; padding: 0 !important; justify-content: center; font-size: 0 !important; }
+    .header-login-btn { height: 32px !important; }
+    .nav-tabs { order: 9; flex: 0 0 100%; height: 44px; padding-left: 0; overflow-x: auto; }
+    .nav-tabs::before { display: none; }
+    .nav-tab { flex: none; white-space: nowrap; }
+    .nav-tab.active::after { left: 14px; right: 14px; bottom: 0; }
+    textarea, .modal input { font-size: 16px !important; }
+
+    .layout { height: auto; overflow: visible; }
+    .view-container { height: auto; overflow: visible; }
+    .view-container.active { display: block; }
+    .left { width: 100%; min-width: 0; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .upload-area { margin: 14px 16px 6px; padding: 14px 16px; }
+    .upload-area .icon { margin-bottom: 4px; }
+    .candidate-list { flex: none; max-height: 232px; }
+    .right { height: auto; overflow: visible; }
+    .action-pane { flex: none; overflow: visible; padding: 14px 16px 40px; }
+    .empty-state { height: auto !important; padding: 48px 16px; }
+    .bulk-container { height: auto; overflow: visible; padding: 14px 16px 40px; gap: 14px; }
+    .bulk-container > .card { padding: 16px !important; }
+    #bulkGenerateBtn { width: 100%; justify-content: center; padding: 10px 8px !important; font-size: 12px !important; gap: 4px; white-space: nowrap; }
+    .bulk-grid { gap: 10px; }
+    .bulk-item-card { padding: 12px 14px; }
+    .bulk-item-header { gap: 10px; padding-bottom: 8px; }
+    .bulk-item-name { min-width: 0; }
+    .bulk-item-name > span { display: block; margin-left: 0 !important; }
+    .badge { flex: none; white-space: nowrap; }
+    .btn-row .btn { min-height: 32px; }
+    .profile-pane-header { padding: 0 16px; }
+    .profile-pane-body { max-height: none; }
+    .profile-section { padding: 12px 16px 16px; }
+    .field-item { min-width: 0; }
+    .field-item .fval { overflow-wrap: anywhere; }
+    .prompt-section { padding: 16px; }
+
+    .modal-overlay { padding: 16px; }
+    .modal { padding: 20px 16px; max-height: calc(100dvh - 32px); }
+    .modal-close-btn { top: 8px; right: 8px; width: 40px; height: 40px; align-items: center; justify-content: center; }
+    #modalInstructionSetting { height: 40dvh; }
+    #promptModalOverlay .modal > div:has(> .btn) { flex-wrap: wrap; }
+    #promptModalOverlay .modal .btn { flex: 1 1 calc(50% - 5px) !important; width: auto; min-height: 36px; padding: 8px 10px; font-size: 13px; white-space: nowrap; }
+    #promptModalOverlay .modal .btn-primary { order: -1; flex-basis: 100% !important; }
+  }
+  @media (max-width: 380px) {
+    header { column-gap: 6px; }
+    .logo { gap: 8px; }
+    .app-title { font-size: 14px; }
+    header > div:last-child, header > div:last-child > div { gap: 5px !important; }
+  }
 </style>
 </head>
 <body>
@@ -372,11 +429,11 @@
   </div>
 
   <div style="margin-left:auto;display:flex;align-items:center;height:36px;gap:12px;">
-    <button onclick="showPromptModal()" style="height:36px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 12px;font-size:12px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px;font-weight:500;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>プロンプト設定</button>
+    <button class="header-prompt-btn" title="プロンプト設定" onclick="showPromptModal()" style="height:36px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 12px;font-size:12px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px;font-weight:500;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>プロンプト設定</button>
     
     <div style="display:flex;align-items:center;height:36px;gap:6px;font-size:12px;">
       <span id="authStatusText" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;"></span>
-      <button onclick="showModal()" style="height:28px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;">変更</button>
+      <button class="header-login-btn" onclick="showModal()" style="height:28px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;">変更</button>
     </div>
   </div>
 </header>
