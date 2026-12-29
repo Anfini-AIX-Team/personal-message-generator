@@ -210,8 +210,8 @@
     gap: 8px;
   }
 
-  .toggle-icon { transition: transform 0.2s; font-style: normal; font-size: 11px; color: var(--text-muted); }
-  .toggle-icon.open { transform: rotate(180deg); }
+  .toggle-icon { transform: rotate(180deg); transition: transform 0.2s; font-style: normal; font-size: 11px; color: var(--text-muted); }
+  .toggle-icon.open { transform: none; }
 
   .profile-section { padding: 12px 18px 16px; border-bottom: 1px solid var(--border); }
   .profile-section:last-child { border-bottom: none; }
@@ -1003,12 +1003,10 @@ function toggleProfile() {
     body.style.display = 'none';
     pane.style.height = '48px';
     icon.classList.remove('open');
-    icon.textContent = '▼';
   } else {
     body.style.display = '';
     pane.style.height = 'auto';
     icon.classList.add('open');
-    icon.textContent = '▲';
   }
 }
 
@@ -1181,7 +1179,7 @@ function renderRight() {
           ${c['応募経路'] ? `<span class="badge ${c['応募経路']==='スカウト'?'scout':'self'}">${esc(c['応募経路'])}</span>` : ''}
           ${c['学歴1 学校名'] ? `<span style="color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis;">${icon('graduationCap',12)} ${esc(c['学歴1 学校名'])}${c['学歴1 学部・学科'] ? ' ' + esc(c['学歴1 学部・学科']) : ''}</span>` : ''}
         </div>
-        <i class="toggle-icon" id="profileToggleIcon" style="margin-left:auto; flex-shrink:0;">▼</i>
+        <i class="toggle-icon" id="profileToggleIcon" style="margin-left:auto; flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><path d="M6 9l6 6l6 -6"/></svg></i>
       </div>
       <div class="profile-pane-body" id="profileBody" style="display: none;">
         ${buildFullProfile(c)}
