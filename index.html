@@ -666,12 +666,12 @@ async function callGAS(params) {
       redirect: 'follow',
     });
     clearTimeout(timer);
-    if (!res.ok) throw new Error('HTTPエラー: ' + res.status);
+    if (!res.ok) throw new Error('HTTPエラー：' + res.status);
     return await res.json();
   } catch (err) {
     clearTimeout(timer);
     if (err.name === 'AbortError') throw new Error('タイムアウト：GASからの応答が60秒以内に返ってきませんでした');
-    throw new Error('GASへの接続に失敗しました: ' + err.message);
+    throw new Error('GASへの接続に失敗しました：' + err.message);
   }
 }
 
@@ -785,7 +785,7 @@ async function executeIndividualTask(targetCandidate) {
     }
   } catch (err) {
     targetCandidate._isGenerating = false;
-    targetCandidate._generatedMessage = `エラー: 生成に失敗しました（${err.message}）`;
+    targetCandidate._generatedMessage = `エラー：生成に失敗しました（${err.message}）`;
     if (currentView === 'individual' && selected === targetCandidate) {
       renderRight();
       setStatus(icon('xCircle', 12) + ' ' + err.message, '#EF4444');
@@ -1029,7 +1029,7 @@ function loadFile(file) {
         }
         finalizeFileLoad();
       } catch (err) {
-        alert('Excelファイルの解析に失敗しました: ' + err.message);
+        alert('Excelファイルの解析に失敗しました：' + err.message);
       }
     };
     reader.readAsArrayBuffer(file);
