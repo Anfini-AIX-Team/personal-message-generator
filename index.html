@@ -7,6 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231CB18A'/%3E%3Cg transform='translate(6, 6)' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/g%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
+/* スクロールバーは細く下地を透かし、角丸の枠の角を隠さない（全アプリ共通。Personal Dashboard に合わせた） */
+body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}body *::-webkit-scrollbar{width:8px;height:8px;background:transparent}body *::-webkit-scrollbar-track{background:transparent;margin:10px}body *::-webkit-scrollbar-thumb{background:rgba(156,163,175,.55);border-radius:4px;border:2px solid transparent;background-clip:padding-box}body *::-webkit-scrollbar-corner{background:transparent}
   /* チェックはほかのアプリと同じ形（テーマ色・角丸4px・白い印） */
   input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; min-width: 16px; margin: 0; padding: 0; border: 1.5px solid #9CA3AF; border-radius: 4px; background: #fff center / 12px 12px no-repeat; vertical-align: -3px; cursor: pointer; }
   input[type="checkbox"]:checked { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E"); }
