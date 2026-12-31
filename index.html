@@ -363,9 +363,6 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .modal { padding: 20px 16px; max-height: calc(100dvh - 32px); }
     .modal-close-btn { top: 8px; right: 8px; width: 40px; height: 40px; align-items: center; justify-content: center; }
     #modalInstructionSetting { height: 40dvh; }
-    #promptModalOverlay .modal > div:has(> .btn) { flex-wrap: wrap; }
-    #promptModalOverlay .modal .btn { flex: 1 1 calc(50% - 5px) !important; width: auto; min-height: 36px; padding: 8px 10px; font-size: 13px; white-space: nowrap; }
-    #promptModalOverlay .modal .btn-primary { order: -1; flex-basis: 100% !important; }
   }
   @media (max-width: 380px) {
     header { column-gap: 6px; }
@@ -373,6 +370,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .app-title { font-size: 14px; }
     header > div:last-child, header > div:last-child > div { gap: 5px !important; }
   }
+  .prompt-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .prompt-foot .btn { width: auto; height: 32px; min-height: 0; padding: 0 10px; margin: 0; border-radius: 8px; font-size: 13px; white-space: nowrap; justify-content: center; }
 </style>
 </head>
 <body>
@@ -410,10 +408,10 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
       ・<b>{{customInstruction}}</b>：個別生成画面で入力するカスタム指示（未入力の場合は「（なし）」）
     </div>
 
-    <div style="display:flex; gap:10px;">
-      <button class="btn btn-secondary" onclick="resetPromptTemplate()" style="flex:1; justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>デフォルトに戻す</button>
-      <button class="btn btn-secondary" onclick="closePromptModal()" style="flex:1; justify-content:center;">キャンセル</button>
-      <button class="btn btn-primary" onclick="savePromptTemplate()" style="flex:1; justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>保存</button>
+    <div class="prompt-foot">
+      <button class="btn btn-secondary" onclick="resetPromptTemplate()" style="margin-right:auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>デフォルトに戻す</button>
+      <button class="btn btn-secondary" onclick="closePromptModal()">キャンセル</button>
+      <button class="btn btn-primary" onclick="savePromptTemplate()">保存</button>
     </div>
     <div class="modal-status" id="promptModalStatus"></div>
   </div>
