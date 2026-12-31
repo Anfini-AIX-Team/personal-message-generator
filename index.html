@@ -425,7 +425,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
       </button>
     </div>
     <div class="bulk-grid" id="bulkGrid">
-      <div style="padding:40px; text-align:center; color:var(--text-muted);">ファイルがアップロードされていません</div>
+      <div style="padding:40px; text-align:center; color:var(--text-muted);">ファイルはありません</div>
     </div>
   </div>
 </div>
@@ -840,7 +840,7 @@ function renderBulkView() {
   const masterBar = document.getElementById('bulkMasterBar');
   
   if (!candidates.length) {
-    grid.innerHTML = '<div style="padding:40px; text-align:center; color:var(--text-muted);">ファイルがアップロードされていません。</div>';
+    grid.innerHTML = '<div style="padding:40px; text-align:center; color:var(--text-muted);">ファイルはありません</div>';
     if (masterBar) masterBar.style.display = 'none';
     return;
   }
