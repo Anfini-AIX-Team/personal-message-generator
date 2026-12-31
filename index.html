@@ -610,6 +610,10 @@ function fillTemplate(template, vars) {
 
 function switchView(view) {
   currentView = view;
+  // 読み直しても同じタブが開くよう、アドレスに持つ
+  const place = new URL(location.href);
+  if (view === 'individual') place.searchParams.set('tab', view); else place.searchParams.delete('tab');
+  if (place.href !== location.href) history.replaceState(null, '', place);
   document.getElementById('tabIndividual').classList.toggle('active', view === 'individual');
   document.getElementById('tabBulk').classList.toggle('active', view === 'bulk');
   document.getElementById('viewIndividual').classList.toggle('active', view === 'individual');
@@ -746,6 +750,7 @@ window.addEventListener('DOMContentLoaded', () => {
       loadFile(e.dataTransfer.files[0]);
     });
   });
+  if (new URLSearchParams(location.search).get('tab') === 'individual') switchView('individual');
 });
 
 function saveCurrentInputState() {
