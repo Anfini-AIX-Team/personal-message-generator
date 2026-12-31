@@ -27,14 +27,14 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     --text-muted: #9CA3AF;
     --tag-bg: #F3F4F6;
     --success: #10B981;
-    --radius: 10px;
-    --shadow: 0 1px 4px rgba(0,0,0,0.07);
+    --radius: 12px;
+    --shadow: none;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    font-family: 'Hiragino Sans','Hiragino Kaku Gothic ProN','Hiragino Kaku Gothic Pro','Noto Sans JP','Inter',sans-serif;
     background: var(--bg);
     color: var(--text-primary);
     height: 100vh;
@@ -72,8 +72,8 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .nav-tabs::before { content: ''; position: absolute; left: 0; top: 50%; height: 28px; margin-top: -14px; width: 1px; background: var(--border); }
   .nav-tab { position: relative; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border: none; background: none; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; }
   .nav-tab:hover { color: var(--text-primary); }
-  .nav-tab.active { color: color-mix(in srgb, var(--accent) 75%, #000); font-weight: 600; }
-  .nav-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+  .nav-tab.active{ color: var(--text-primary); font-weight: 600; }
+  .nav-tab.active::after{ content: ''; position: absolute; left: 14px; right: 14px; bottom: max(0px, calc(50% - 26px)); height: 3px; border-radius: 3px; background: var(--accent); }
 
   .spinner { width: 13px; height: 13px; border: 2px solid rgba(28,177,138,.25); border-top-color: var(--accent); border-radius: 50%; display: inline-block; vertical-align: -2px; animation: spin .7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -81,7 +81,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .layout {
     display: grid;
     grid-template-columns: 320px 1fr;
-    height: calc(100vh - 57px);
+    height: calc(100vh - 68px);
     overflow: hidden;
     width: 100%;
   }
@@ -100,16 +100,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     min-width: 320px;
   }
 
-  .upload-area {
-    margin: 16px;
-    border: 2px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 28px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: var(--bg);
-  }
+  .upload-area{ margin: 16px; border: 1px dashed #C3C7CE; border-radius: var(--radius); padding: 20px 16px; text-align: center; cursor: pointer; background: var(--surface); }
 
   .upload-area:hover, .upload-area.drag {
     border-color: var(--accent);
@@ -121,34 +112,19 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .upload-area strong { color: var(--accent); }
   .file-input-hidden { display: none; }
 
-  .list-header {
-    padding: 10px 16px 6px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .list-header{ padding: 6px 16px 8px; font-size: 15px; font-weight: 600; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; }
 
   .candidate-list { flex: 1; overflow-y: auto; }
 
-  .candidate-item {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: background 0.15s;
-  }
+  .candidate-item{ padding: 10px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
 
   .candidate-item:hover { background: var(--bg); }
-  .candidate-item.active { background: var(--accent-light); border-left: 3px solid var(--accent); }
-  .candidate-item .name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+  .candidate-item.active{ background: var(--accent-light); }
+  .candidate-item .name{ font-weight: 600; font-size: 13px; color: var(--text-primary); }
   .candidate-item .meta { font-size: 12px; color: var(--text-secondary); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
 
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 20px; font-size: 11px; font-weight: 500; background: var(--tag-bg); color: var(--text-secondary); }
-  .badge.scout { background: #FEF3C7; color: #92400E; }
+  .badge{ display: inline-flex; align-items: center; height: 21px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E5E7EB; color: #374151; }
+  .badge.scout{ background: #FEF3C7; color: #B45309; }
   .badge.self { background: #DCFCE7; color: #166534; }
 
   .right { display: flex; flex-direction: column; height: 100%; overflow: hidden; flex: 1; }
@@ -156,7 +132,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .profile-pane {
     flex-shrink: 0;
     overflow: hidden;
-    border-bottom: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     background: var(--surface);
@@ -205,16 +181,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 
-  .card-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .card-header{ padding: 14px 18px 0; font-weight: 600; font-size: 15px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
 
   .toggle-icon { transform: rotate(180deg); transition: transform 0.2s; font-style: normal; font-size: 11px; color: var(--text-muted); }
   .toggle-icon.open { transform: none; }
@@ -222,24 +189,15 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .profile-section { padding: 12px 18px 16px; border-bottom: 1px solid var(--border); }
   .profile-section:last-child { border-bottom: none; }
 
-  .section-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--accent-light);
-  }
+  .section-title{ font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
 
   .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; }
   .field-item { display: flex; flex-direction: column; gap: 2px; }
   .field-item.full { grid-column: 1 / -1; }
-  .field-item .fkey { font-size: 10px; color: var(--text-muted); font-weight: 600; }
-  .field-item .fval { font-size: 12px; color: var(--text-primary); white-space: pre-wrap; line-height: 1.5; }
+  .field-item .fkey{ font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .field-item .fval{ font-size: 13px; color: var(--text-primary); white-space: pre-wrap; line-height: 1.5; }
 
-  .prompt-section { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .prompt-section{ padding: 12px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
   .prompt-section label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
   textarea {
@@ -253,38 +211,24 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     resize: vertical;
     outline: none;
     line-height: 1.6;
-    background: var(--bg);
+    background: var(--surface);
     transition: border-color 0.15s;
   }
 
   textarea:focus { border-color: var(--accent); background: #fff; }
   ::placeholder { color: var(--text-muted); opacity: 1; }
 
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
+  .btn{ display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 6px; height: 32px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: inherit; white-space: nowrap; cursor: pointer; border: none; }
   .btn-primary { background: var(--accent); color: white; }
-  .btn-primary:hover { background: #158568; }
+  .btn-primary:hover{ filter: brightness(.95); }
   
-  .btn-secondary { background: #FFFFFF; color: var(--text-primary); border: 1px solid var(--border); }
-  .btn-secondary:hover { background: #F3F4F6; border-color: #D1D5DB; }
+  .btn-secondary{ background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn-secondary:hover{ background: var(--bg); }
   
-  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .btn-row{ display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 
-  .gemini-btn {
-    background: linear-gradient(135deg, #4285F4, #34A853);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: opacity 0.15s;
-    text-decoration: none;
-  }
-  .gemini-btn:hover { opacity: 0.88; }
+  .gemini-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 14px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
+  .gemini-btn:hover{ filter: brightness(.95); }
   .gemini-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .copy-toast { font-size: 12px; color: var(--success); opacity: 0; transition: opacity 0.3s; order: -1; display: inline-flex; align-items: center; gap: 4px; }
@@ -293,26 +237,26 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   /* ===== Modals ===== */
   .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;display:flex;align-items:center;justify-content:center; }
   .modal-overlay.hidden { display:none; }
-  .modal { background:var(--surface);border-radius:16px;padding:36px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.18); position: relative; max-height: 90vh; overflow-y: auto; }
-  .modal-icon { margin-bottom:12px; color: var(--accent); }
-  .modal h2 { font-size:18px;font-weight:700;margin-bottom:6px; }
-  .modal p { font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6; }
-  .modal input { width:100%;height:36px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;font-family:inherit;background:var(--bg);color:var(--text-primary);outline:none;margin-bottom:10px; }
+  .modal{ background: var(--surface); border-radius: 12px; padding: 20px 22px; width: 100%; max-width: 400px; box-shadow: 0 12px 32px rgba(17,24,39,.18); position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-icon{ display: none; }
+  .modal h2{ font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .modal p{ font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.6; }
+  .modal input{ width: 100%; height: 32px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text-primary); outline: none; margin-bottom: 10px; }
   .modal input:focus { border-color:var(--accent);background:#fff; }
-  .modal .btn-primary { width:100%;padding:12px;background:var(--accent);color:white;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px; }
-  .modal .btn-primary:hover { background:#158568; }
+  .modal .btn-primary{ height: 32px; margin-left: auto; padding: 0 14px; background: var(--accent); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .modal .btn-primary:hover{ filter: brightness(.95); }
   .modal .btn-primary:disabled { opacity:0.6;cursor:not-allowed; }
-  .modal-status { font-size:12px;text-align:center;min-height:18px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:4px; }
-  .modal-close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px; transition: color 0.15s; display: flex; }
+  .modal-status{ font-size: 12px; margin-top: 8px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+  .modal-close-btn { position: absolute; top: 18px; right: 18px; background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px; transition: color 0.15s; display: flex; }
   .modal-close-btn:hover { color: var(--text-primary); }
   .var-chip { background:var(--tag-bg); padding:2px 8px; border-radius:6px; font-size:11px; font-family: 'SFMono-Regular', Consolas, monospace; color: var(--accent); border: 1px solid var(--accent-light); }
 
   /* ===== 一括生成画面用スタイル ===== */
-  .bulk-container { flex: 1; display: flex; flex-direction: column; padding: 24px; gap: 20px; overflow-y: auto; height: 100%; background: var(--bg); width: 100%; }
-  .bulk-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
-  .bulk-item-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
-  .bulk-item-header { display: flex; justify-content: flex-start; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-  .bulk-item-name { font-size: 14px; font-weight: 700; color: var(--text-primary); flex: 1; }
+  .bulk-container{ flex: 1; display: flex; flex-direction: column; padding: 16px 28px 40px 20px; gap: 14px; overflow-y: auto; height: 100%; background: var(--bg); width: 100%; }
+  .bulk-grid{ display: flex; flex-direction: column; gap: 12px; }
+  .bulk-item-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .bulk-item-header{ display: flex; align-items: center; gap: 10px; }
+  .bulk-item-name{ font-size: 13px; font-weight: 600; color: var(--text-primary); flex: 1; }
   .bulk-checkbox { cursor: pointer; }
   .bulk-action-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 0 4px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
   /* スマホ（720px 以下）: 候補者の一覧の下に本文を並べ、ページ全体を縦に動かす */
@@ -323,13 +267,9 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .logo { flex: none; }
     header > div:last-child { gap: 8px !important; }
     #authStatusText { font-size: 0; gap: 0 !important; }
-    .header-prompt-btn { width: 32px; height: 32px !important; padding: 0 !important; justify-content: center; font-size: 0 !important; }
-    .header-login-btn { height: 32px !important; }
-    .header-prompt-btn, .header-login-btn { border-color: transparent !important; }
     .nav-tabs { order: 9; flex: 0 0 100%; height: 44px; padding-left: 0; overflow-x: auto; }
     .nav-tabs::before { display: none; }
     .nav-tab { flex: none; white-space: nowrap; }
-    .nav-tab.active::after { left: 14px; right: 14px; bottom: 0; }
     textarea, .modal input { font-size: 16px !important; }
 
     .layout { height: auto; overflow: visible; }
@@ -344,7 +284,6 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .empty-state { height: auto !important; padding: 48px 16px; }
     .bulk-container { height: auto; overflow: visible; padding: 14px 16px 40px; gap: 14px; }
     .bulk-container > .card { padding: 16px !important; }
-    #bulkGenerateBtn { width: 100%; justify-content: center; padding: 10px 8px !important; font-size: 12px !important; gap: 4px; white-space: nowrap; }
     .bulk-grid { gap: 10px; }
     .bulk-item-card { padding: 12px 14px; }
     .bulk-item-header { gap: 10px; padding-bottom: 8px; }
@@ -370,7 +309,16 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .app-title { font-size: 14px; }
     header > div:last-child, header > div:last-child > div { gap: 5px !important; }
   }
+  .header-prompt-btn, .header-login-btn { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; } .header-prompt-btn:hover, .header-login-btn:hover { background: var(--bg); }
+  @media (max-width: 720px) { .header-prompt-btn { width: 32px; padding: 0; justify-content: center; font-size: 0; } .header-login-btn { padding: 0 4px; } .header-prompt-btn, .header-login-btn { border-color: transparent; } }
   .prompt-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .prompt-foot .btn { width: auto; height: 32px; min-height: 0; padding: 0 10px; margin: 0; border-radius: 8px; font-size: 13px; white-space: nowrap; justify-content: center; }
+  /* 保存の知らせとエラーの帯（全アプリ共通） */
+  #ui-error{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:5000;box-sizing:border-box;width:min(760px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:#FCE6E6;color:#D6363C;font-size:13px;line-height:1.6;box-shadow:0 6px 16px rgba(17,24,39,.12)}
+  #ui-error[hidden]{display:none} #ui-error span{flex:1;white-space:pre-line;overflow-wrap:anywhere}
+  #ui-error button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:none;background:none;color:inherit;cursor:pointer}
+  #ui-saved{position:fixed;right:24px;bottom:24px;z-index:5000;box-sizing:border-box;max-width:calc(100vw - 32px);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #E4E7EC;color:#166534;font-size:13px;font-weight:600;line-height:1.5;box-shadow:0 6px 16px rgba(17,24,39,.12);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+  #ui-saved.show{opacity:1;transform:none} #ui-saved svg{flex:none}
+  @media(max-width:720px){#ui-error{top:107px} #ui-error button{width:32px;height:32px;margin:-6px -8px -6px 0} #ui-saved{right:16px;bottom:16px}}
 </style>
 </head>
 <body>
@@ -429,16 +377,16 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   </div>
 
   <div class="nav-tabs">
-    <button class="nav-tab active" id="tabBulk" onclick="switchView('bulk')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"></path><path d="M16 3.1a4 4 0 0 1 0 7.8"></path><path d="M22 21v-1a6 6 0 0 0-4-5.7"></path></svg>一括生成</button>
-    <button class="nav-tab" id="tabIndividual" onclick="switchView('individual')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>個別生成</button>
+    <button class="nav-tab active" id="tabBulk" onclick="switchView('bulk')">一括生成</button>
+    <button class="nav-tab" id="tabIndividual" onclick="switchView('individual')">個別生成</button>
   </div>
 
   <div style="margin-left:auto;display:flex;align-items:center;height:36px;gap:12px;">
-    <button class="header-prompt-btn" title="プロンプト設定" onclick="showPromptModal()" style="height:36px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 12px;font-size:12px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px;font-weight:500;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>プロンプト設定</button>
+    <button class="header-prompt-btn" title="プロンプト設定" onclick="showPromptModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>プロンプト設定</button>
     
     <div style="display:flex;align-items:center;height:36px;gap:6px;font-size:12px;">
       <span id="authStatusText" style="color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;"></span>
-      <button class="header-login-btn" onclick="showModal()" style="height:28px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;">変更</button>
+      <button class="header-login-btn" onclick="showModal()">変更</button>
     </div>
   </div>
 </header>
@@ -452,7 +400,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     </div>
     <div class="list-header">
       <span>候補者一覧</span>
-      <span class="countLabelClass" style="color:var(--text-muted)">0名</span>
+      <span class="countLabelClass" style="font-size:12px;font-weight:400;color:var(--text-muted)">0名</span>
     </div>
     <div class="candidate-list candidateListClass">
       <div style="padding:24px 16px; color:var(--text-muted); font-size:13px; text-align:center;">
@@ -461,8 +409,8 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     </div>
   </div>
   <div class="bulk-container">
-    <div class="card" style="padding: 14px 20px;">
-      <h3 style="font-size: 15px; margin-bottom: 4px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"></path><path d="M16 3.1a4 4 0 0 1 0 7.8"></path><path d="M22 21v-1a6 6 0 0 0-4-5.7"></path></svg>選択した人だけ一括生成</h3>
+    <div class="card" style="padding: 16px 18px;">
+      <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 4px;">選択した人だけ一括生成</h3>
       <p style="color: var(--text-secondary); font-size: 12px; margin-bottom: 12px;">
         チェックボックスが入っている候補者へのメッセージを自動で生成します。
       </p>
@@ -472,8 +420,8 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
         <label for="bulkMasterCheckbox" style="cursor: pointer; user-select: none;">全員を選択 / 解除</label>
       </div>
 
-      <button class="gemini-btn" id="bulkGenerateBtn" onclick="startBulkGeneration()" style="padding: 10px 20px; font-size: 13px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>チェックを入れた人だけ一括生成 / 再生成する
+      <button class="gemini-btn" id="bulkGenerateBtn" onclick="startBulkGeneration()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>一括生成・再生成する
       </button>
     </div>
     <div class="bulk-grid" id="bulkGrid">
@@ -491,7 +439,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     </div>
     <div class="list-header">
       <span>候補者一覧</span>
-      <span class="countLabelClass" style="color:var(--text-muted)">0名</span>
+      <span class="countLabelClass" style="font-size:12px;font-weight:400;color:var(--text-muted)">0名</span>
     </div>
     <div class="candidate-list candidateListClass">
       <div style="padding:24px 16px; color:var(--text-muted); font-size:13px; text-align:center;">
@@ -510,6 +458,34 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   </div>
 </div>
 
+<script>
+/* 保存の知らせとエラーの帯（全アプリ共通） */
+function showError(text){
+  let box=document.getElementById('ui-error');
+  if(!box){
+    box=document.createElement('div'); box.id='ui-error'; box.setAttribute('role','alert');
+    box.innerHTML='<span></span><button type="button" title="閉じる"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>';
+    box.querySelector('button').onclick=()=>{ box.hidden=true; };
+    document.body.append(box);
+  }
+  box.querySelector('span').textContent=text; box.hidden=false;
+}
+let savedTimer=null;
+function showSaved(text){
+  const err=document.getElementById('ui-error'); if(err) err.hidden=true;
+  let el=document.getElementById('ui-saved');
+  if(!el){
+    el=document.createElement('div'); el.id='ui-saved'; el.setAttribute('role','status');
+    el.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg><span></span>';
+    document.body.append(el);
+  }
+  el.querySelector('span').textContent=text;
+  const bar=[...document.querySelectorAll('.save-fab')].find(b=>b.getClientRects().length);
+  el.style.bottom=bar?(24+bar.offsetHeight+8)+'px':'';
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(savedTimer); savedTimer=setTimeout(()=>el.classList.remove('show'), text.length>20?6000:2500);
+}
+</script>
 <script>
 
 // ===== GAS Proxy 設定 =====
@@ -641,12 +617,12 @@ function savePromptTemplate() {
   const val = document.getElementById('modalInstructionSetting').value;
   const st = document.getElementById('promptModalStatus');
   if (!val.trim()) {
-    if (st) { st.innerHTML = icon('alert', 12) + ' プロンプトを入力してください'; st.style.color = '#EF4444'; }
+    if (st) { st.innerHTML = icon('alert', 12) + ' プロンプトを入力してください'; st.style.color = '#D6363C'; }
     return;
   }
   localStorage.setItem('prompt_template', val);
   closePromptModal();
-  alert('プロンプトテンプレートを保存しました。');
+  showSaved('保存しました');
 }
 
 function resetPromptTemplate() {
@@ -681,7 +657,7 @@ async function callGAS(params) {
 async function verifyPassword() {
   const pw  = document.getElementById('modalPassword').value;
   const btn = document.getElementById('modalBtn');
-  if (!pw) { setModalStatus(icon('alert', 12) + ' パスワードを入力してください', '#EF4444'); return; }
+  if (!pw) { setModalStatus(icon('alert', 12) + ' パスワードを入力してください', '#D6363C'); return; }
   btn.disabled = true; btn.innerHTML = spinnerHtml() + ' 認証中...';
   setModalStatus('', '');
   try {
@@ -693,10 +669,10 @@ async function verifyPassword() {
       document.getElementById('authStatusText').innerHTML = icon('checkCircle', 12) + ' 認証済み';
       document.getElementById('authStatusText').style.color = '#10B981';
     } else {
-      setModalStatus(icon('xCircle', 12) + ' ' + (data.error || 'パスワードが違います'), '#EF4444');
+      setModalStatus(icon('xCircle', 12) + ' ' + (data.error || 'パスワードが違います'), '#D6363C');
     }
   } catch(err) {
-    setModalStatus(icon('xCircle', 12) + ' ' + err.message, '#EF4444');
+    setModalStatus(icon('xCircle', 12) + ' ' + err.message, '#D6363C');
   } finally {
     btn.disabled = false; btn.innerHTML = icon('unlock', 14) + ' ログイン';
   }
@@ -792,7 +768,7 @@ async function executeIndividualTask(targetCandidate) {
     targetCandidate._generatedMessage = `エラー：生成に失敗しました（${err.message}）`;
     if (currentView === 'individual' && selected === targetCandidate) {
       renderRight();
-      setStatus(icon('xCircle', 12) + ' ' + err.message, '#EF4444');
+      setStatus(icon('xCircle', 12) + ' ' + err.message, '#D6363C');
     } else if (currentView === 'bulk') {
       renderBulkView();
     }
@@ -800,7 +776,7 @@ async function executeIndividualTask(targetCandidate) {
 }
 
 async function generateMessage() {
-  if (!_gasPassword) { setStatus(icon('alert', 12) + ' 先にパスワードでログインしてください', '#EF4444'); showModal(); return; }
+  if (!_gasPassword) { setStatus(icon('alert', 12) + ' 先にパスワードでログインしてください', '#D6363C'); showModal(); return; }
   if (!selected) { setStatus(icon('alert', 12) + ' 候補者を選択してください', 'var(--text-muted)'); return; }
   
   saveCurrentInputState();
@@ -816,7 +792,7 @@ function startBulkGeneration() {
   if (!_gasPassword) { showModal(); return; }
   
   const checkedCandidates = candidates.filter(c => c._isChecked && !c._isGenerating);
-  if (!checkedCandidates.length) { alert('生成・再生成対象の候補者が選択されていません。'); return; }
+  if (!checkedCandidates.length) { showError('生成・再生成対象の候補者が選択されていません。'); return; }
   
   checkedCandidates.forEach(c => {
     executeIndividualTask(c);
@@ -878,7 +854,7 @@ function renderBulkView() {
     bulkBtn.disabled = isAnyGenerating;
     bulkBtn.innerHTML = isAnyGenerating
       ? spinnerHtml() + ' 現在一括自動生成を実行中...'
-      : icon('sparkles', 14) + ' チェックを入れた人だけ一括生成・再生成する';
+      : icon('sparkles', 14) + ' 一括生成・再生成する';
   }
 
   grid.innerHTML = candidates.map((c, i) => {
@@ -887,11 +863,11 @@ function renderBulkView() {
       contentHtml = `<div style="color:var(--text-muted); font-size:13px; padding:12px; text-align:center;">${spinnerHtml()} 文章を構築中...</div>`;
     } else if (c._generatedMessage !== '') {
       contentHtml = `
-        <textarea id="bulkMsgBox_${i}" rows="5" style="background:#fff; padding: 8px 12px; margin-top:2px;" readonly>${esc(c._generatedMessage)}</textarea>
+        <textarea id="bulkMsgBox_${i}" rows="5"  readonly>${esc(c._generatedMessage)}</textarea>
         <div class="btn-row" style="margin-top:2px; gap:8px;">
           <span class="copy-toast" id="bulkToast_${i}"></span>
-          <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="triggerBulkItemRegenerate(${i})">${icon('sparkles', 13)} 再生成</button>
-          <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="copyBulkMessage(${i})">${icon('copy', 13)} コピー</button>
+          <button class="btn btn-secondary" onclick="triggerBulkItemRegenerate(${i})">${icon('sparkles', 13)} 再生成</button>
+          <button class="btn btn-secondary" onclick="copyBulkMessage(${i})">${icon('copy', 13)} コピー</button>
         </div>
       `;
     } else {
@@ -1033,7 +1009,7 @@ function loadFile(file) {
         }
         finalizeFileLoad();
       } catch (err) {
-        alert('Excelファイルの解析に失敗しました：' + err.message);
+        showError('Excelファイルの解析に失敗しました：' + err.message);
       }
     };
     reader.readAsArrayBuffer(file);
@@ -1241,7 +1217,7 @@ function renderRight() {
     <div class="profile-pane" id="profilePane" style="height: 48px;">
       <div class="profile-pane-header" onclick="toggleProfile()">
         <div style="flex:1; min-width:0; display:flex; align-items:center; gap:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-          ${c['候補者氏名'] ? `<span style="font-size: 16px; font-weight: 700; color: var(--text-primary); margin-right: 4px; flex-shrink: 0;">${esc(c['候補者氏名'])}</span>` : ''}
+          ${c['候補者氏名'] ? `<span style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-right: 4px; flex-shrink: 0;">${esc(c['候補者氏名'])}</span>` : ''}
           ${c['年齢'] ? `<span style="color:var(--text-secondary); flex-shrink: 0;">${esc(c['年齢'])}</span>` : ''}
           ${c['応募経路'] ? `<span class="badge ${c['応募経路']==='スカウト'?'scout':'self'}">${esc(c['応募経路'])}</span>` : ''}
           ${c['学歴1 学校名'] ? `<span style="color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis;">${icon('graduationCap',12)} ${esc(c['学歴1 学校名'])}${c['学歴1 学部・学科'] ? ' ' + esc(c['学歴1 学部・学科']) : ''}</span>` : ''}
@@ -1255,7 +1231,7 @@ function renderRight() {
 
     <div class="action-pane">
       <div class="card">
-        <div class="card-header">${icon('target',14)} メッセージ生成指示</div>
+        <div class="card-header">メッセージ生成指示</div>
         <div class="prompt-section">
           <label>カスタム指示（{{customInstruction}} としてプロンプトに挿入されます）</label>
           <textarea id="instructionBox" rows="4" placeholder="個別の追加指示があれば入力してください（空欄の場合は基本ルールのみで生成されます）" oninput="saveCurrentInputState()">${esc(currentInstruction)}</textarea>
@@ -1263,9 +1239,9 @@ function renderRight() {
       </div>
 
       <div class="card">
-        <div class="card-header">${icon('sparkles',14)} Gemini でメッセージ生成</div>
+        <div class="card-header">Gemini でメッセージ生成</div>
         <div class="prompt-section">
-          <button class="gemini-btn" onclick="generateMessage()" id="generateBtn" style="width:100%;justify-content:center;font-size:14px;padding:13px;" ${isBtnDisabled}>
+          <button class="gemini-btn" onclick="generateMessage()" id="generateBtn" style="align-self:flex-end;" ${isBtnDisabled}>
             ${btnText}
           </button>
           <div id="generateStatus" style="font-size:12px;color:var(--text-muted);text-align:center;min-height:16px;">${statusText}</div>
