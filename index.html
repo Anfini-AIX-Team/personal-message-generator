@@ -475,7 +475,7 @@ function switchView(view) {
   // 読み直しても同じタブが開くよう、アドレスに持つ
   const place = new URL(location.href);
   if (view === 'individual') place.searchParams.set('tab', view); else place.searchParams.delete('tab');
-  if (place.href !== location.href) history.replaceState(null, '', place);
+  if (place.href !== location.href) history.pushState(null, '', place);
   document.getElementById('tabIndividual').classList.toggle('active', view === 'individual');
   document.getElementById('tabBulk').classList.toggle('active', view === 'bulk');
   document.getElementById('viewIndividual').classList.toggle('active', view === 'individual');
@@ -488,6 +488,9 @@ function switchView(view) {
     renderBulkView();
   }
 }
+
+// ブラウザの戻る・進む
+window.addEventListener('popstate', () => { saveCurrentInputState(); switchView(new URLSearchParams(location.search).get('tab') === 'individual' ? 'individual' : 'bulk'); });
 
 function showPromptModal() {
   document.getElementById('modalInstructionSetting').value = getPromptTemplate();
@@ -1031,6 +1034,16 @@ function setStatus(msg, color) {
   if (el) { el.innerHTML = msg; el.style.color = color; }
 }
 
+/* 小窓は Esc でも外側を押しても閉じる（全アプリ共通）。書きかけがあるときは、外側を押しても閉じない */
+(()=>{
+  const open=()=>[...document.querySelectorAll('.modal-overlay:not(.hidden)')].pop();
+  const edited=(o)=>[...o.querySelectorAll('input,textarea')].some(e=>e.type!=='checkbox'&&e.type!=='radio'&&e.value!==(e.id==='modalInstructionSetting'?getPromptTemplate():''));
+  const close=(o)=>{ o.classList.add('hidden'); };
+  let down=null;
+  document.addEventListener('mousedown',e=>{ down=e.target; });
+  document.addEventListener('click',e=>{ const o=open(); if(o&&e.target===o&&down===o&&!edited(o)) close(o); });
+  document.addEventListener('keydown',e=>{ const o=e.key==='Escape'&&!e.isComposing&&open(); if(o) close(o); });
+})();
 /* ヘッダーのメールアドレスとログアウト（全アプリ共通）。Cloudflare Access の内側で開いたときだけ出す */
 fetch('/cdn-cgi/access/get-identity').then((r) => r.ok ? r.json() : null).then((j) => {
   if (!j || !j.email) return;
